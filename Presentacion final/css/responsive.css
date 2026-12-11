@@ -1,0 +1,8 @@
+@media (max-width:991.98px){.hero{min-height:280px}}
+@media (max-width:575.98px){
+  .hero{min-height:220px;border-radius:12px}
+  .hero .cont{padding:16px}
+  .hero h1{font-size:1.5rem}
+  .juego .info strong{font-size:.9rem}
+  .portada-det{max-width:220px}
+}
