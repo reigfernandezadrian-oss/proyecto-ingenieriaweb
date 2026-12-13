@@ -1,28 +1,13 @@
-/* =====================================================================
-   GameVault · main.js
-   Código común a todas las páginas: datos, favoritos, tema claro/oscuro,
-   tarjetas de juego, página de inicio y página de géneros.
-   Se usa jQuery ($) para manipular el DOM, leer el JSON y animar.
-   ===================================================================== */
 
-// ---------- Constantes ----------
-// Lista de géneros: se calcula sola a partir del JSON (ver normalizar), así que
-// basta con escribir un género nuevo en un juego para que aparezca en toda la web.
 let GENEROS = [];
 
-// Imagen de sustitución (SVG incrustado) por si falla la carga de una portada
 const SIN_IMG = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900">' +
   '<rect width="600" height="900" fill="#252b4a"/>' +
   '<text x="300" y="450" fill="#9aa3c7" font-size="40" text-anchor="middle" font-family="sans-serif">Sin imagen</text></svg>');
 
-// ¿El usuario prefiere menos animaciones? (accesibilidad)
 const MENOS_MOVIMIENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-
-/* ---------------------------------------------------------------------
-   1. FAVORITOS (se guardan en localStorage como una lista de ids)
-   --------------------------------------------------------------------- */
 function getFavs() {
   try { return JSON.parse(localStorage.getItem("gv-favs")) || []; }
   catch (e) { return []; }
@@ -32,7 +17,6 @@ function esFav(id) {
   return getFavs().includes(id);
 }
 
-// Añade o quita un juego de favoritos. Devuelve true si queda como favorito.
 function alternarFav(id, nombre) {
   let favs = getFavs();
   const yaEra = favs.includes(id);
@@ -42,24 +26,21 @@ function alternarFav(id, nombre) {
   pintarFav(id, !yaEra);
   actualizarContadorFavs();
   aviso(nombre + (yaEra ? " se ha quitado de favoritos" : " se ha añadido a favoritos"));
-  $(document).trigger("favsCambian");   // avisa a otras partes de la página
+  $(document).trigger("favsCambian");
   return !yaEra;
 }
 
-// Actualiza el aspecto de todos los corazones de un juego
 function pintarFav(id, activo) {
   $('.fav[data-id="' + id + '"]')
     .toggleClass("on", activo)
     .attr("aria-pressed", activo);
 }
 
-// Número que aparece junto a "Favoritos" en el menú
 function actualizarContadorFavs() {
   const n = getFavs().length;
   $("#num-favs").text(n).toggleClass("d-none", n === 0);
 }
 
-// Mensaje emergente (toast de Bootstrap)
 function aviso(texto) {
   if ($("#avisos").length === 0) {
     $("body").append('<div id="avisos" class="toast-container position-fixed bottom-0 end-0 p-3"></div>');
@@ -69,22 +50,16 @@ function aviso(texto) {
     '<div class="d-flex"><div class="toast-body"></div>' +
     '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>' +
     '</div></div>');
-  $toast.find(".toast-body").text(texto);   // .text() evita insertar HTML
+  $toast.find(".toast-body").text(texto);
   $("#avisos").append($toast);
   $toast.on("hidden.bs.toast", function () { $toast.remove(); });
   new bootstrap.Toast($toast[0], { delay: 2200 }).show();
 }
 
-// Un único manejador para TODOS los corazones, incluso los creados después
 $(document).on("click", ".fav", function () {
   alternarFav(Number($(this).data("id")), String($(this).data("nombre")));
 });
 
-
-/* ---------------------------------------------------------------------
-   1b. CARRITO DE COMPRA (ficticio: no hay pagos ni servidor)
-   Se guarda en localStorage como una lista de {id, cant}
-   --------------------------------------------------------------------- */
 function getCarro() {
   try { return JSON.parse(localStorage.getItem("gv-carro")) || []; }
   catch (e) { return []; }
@@ -95,7 +70,6 @@ function guardarCarro(carro) {
   actualizarContadorCarro();
 }
 
-// Suma una unidad (máximo 9 por juego)
 function anadirAlCarro(id, nombre) {
   const carro = getCarro();
   const linea = carro.find(x => x.id === id);
@@ -105,7 +79,6 @@ function anadirAlCarro(id, nombre) {
   aviso(nombre + " se ha añadido al carrito");
 }
 
-// Número de unidades junto a "Carrito" en el menú
 function actualizarContadorCarro() {
   const n = getCarro().reduce((suma, x) => suma + x.cant, 0);
   $("#num-carro").text(n).toggleClass("d-none", n === 0);
@@ -115,19 +88,12 @@ $(document).on("click", ".add-carro", function () {
   anadirAlCarro(Number($(this).data("id")), String($(this).data("nombre")));
 });
 
-
-/* ---------------------------------------------------------------------
-   2. DATOS: lectura del archivo JSON
-   --------------------------------------------------------------------- */
 function cargarJuegos(callback) {
-  // Cualquier fuente de datos pasa por normalizar() antes de usarse
   function listo(datos) { callback(normalizar(JSON.parse(JSON.stringify(datos)))); }
 
-  // cache:false añade un parámetro a la URL para no leer una copia antigua guardada por el navegador
   $.ajax({ url: "data/videojuegos.json", dataType: "json", cache: false })
     .done(listo)
     .fail(function () {
-      // Si el navegador bloquea el JSON (web abierta con doble clic), se usa la copia de respaldo
       if (window.JUEGOS_RESPALDO) {
         listo(window.JUEGOS_RESPALDO);
       } else {
@@ -138,7 +104,6 @@ function cargarJuegos(callback) {
     });
 }
 
-// Convierte el nombre de una plataforma en su familia: "PS5" y "PlayStation 5" -> "PlayStation"
 function familiaPlataforma(texto) {
   const t = String(texto).toLowerCase();
   if (t.includes("playstation") || /^ps\d?$/.test(t.trim())) return "PlayStation";
@@ -149,15 +114,12 @@ function familiaPlataforma(texto) {
   return String(texto).trim();
 }
 
-// Convierte "Un jugador / Multijugador" en ["Un jugador", "Multijugador"]
 function aLista(valor) {
   if (Array.isArray(valor)) return valor.map(x => String(x).trim()).filter(Boolean);
   if (!valor) return [];
   return String(valor).split(/[\/,]/).map(x => x.trim()).filter(Boolean);
 }
 
-// Deja todos los juegos con el mismo formato, aunque el JSON se haya escrito con pequeñas
-// diferencias (modo como texto, "fecha_lanzamiento", plataformas con otro nombre...).
 function normalizar(js) {
   js.forEach(function (j) {
     j.fechaLanzamiento = j.fechaLanzamiento || j.fecha_lanzamiento || "";
@@ -170,29 +132,21 @@ function normalizar(js) {
     j.precio      = (j.precio === undefined || j.precio === null || isNaN(Number(j.precio))) ? null : Number(j.precio);
   });
 
-  // Géneros que existen en el catálogo, de más a menos juegos
   const cuenta = {};
   js.forEach(j => j.generos.forEach(g => cuenta[g] = (cuenta[g] || 0) + 1));
   GENEROS = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"));
   return js;
 }
 
-// Convierte un número a texto con coma decimal: 9.3 -> "9,3"
 function nota(n, decimales = 1) {
   return n.toFixed(decimales).replace(".", ",");
 }
 
-
-// Precio orientativo en euros: 29.99 -> "29,99 €"; 0 -> "Gratis"
 function precio(n) {
   if (n === null) return "Precio por confirmar";
   return n === 0 ? "Gratis" : n.toFixed(2).replace(".", ",") + " €";
 }
 
-
-/* ---------------------------------------------------------------------
-   3. TARJETA DE JUEGO (se reutiliza en inicio, catálogo y relacionados)
-   --------------------------------------------------------------------- */
 function tarjeta(j) {
   const fav = esFav(j.id);
   return `
@@ -218,7 +172,6 @@ function tarjeta(j) {
     </div>`;
 }
 
-// Pinta una lista de juegos dentro de un contenedor
 function pintarTarjetas(selector, lista, vacio) {
   const html = lista.length
     ? lista.map(tarjeta).join("")
@@ -226,12 +179,6 @@ function pintarTarjetas(selector, lista, vacio) {
   $(selector).html(html);
 }
 
-
-/* ---------------------------------------------------------------------
-   4. PÁGINA DE INICIO
-   --------------------------------------------------------------------- */
-
-// Carrusel de Bootstrap con los juegos marcados como "destacado" en el JSON
 function carrusel(destacados) {
   if (!destacados.length) return;
   let indicadores = "", diapositivas = "";
@@ -264,7 +211,6 @@ function carrusel(destacados) {
     </div>`);
 }
 
-// Cuenta animada de 0 hasta "destino" usando $.animate de jQuery
 function contar($elemento, destino, decimales) {
   $({ n: 0 }).animate({ n: destino }, {
     duration: MENOS_MOVIMIENTO ? 0 : 1200,
@@ -273,7 +219,6 @@ function contar($elemento, destino, decimales) {
   });
 }
 
-// Bloque de cifras: todo se calcula a partir del JSON
 function cifras(js) {
   const plataformas = [...new Set(js.flatMap(j => j.plataformas))];
   const media = js.reduce((suma, j) => suma + j.puntuacion, 0) / js.length;
@@ -292,14 +237,11 @@ function inicio(js) {
   carrusel(js.filter(j => j.destacado));
   cifras(js);
 
-  const hoy = new Date().toISOString().slice(0, 10);   // fecha de hoy: "2026-12-13"
+  const hoy = new Date().toISOString().slice(0, 10);
 
-  // Los 6 mejor valorados (se copia el array con [...js] para no alterar el original)
   const populares = [...js].sort((a, b) => b.puntuacion - a.puntuacion).slice(0, 6);
-  // Los 6 más recientes que ya han salido
   const ultimos = js.filter(j => j.fechaLanzamiento && j.fechaLanzamiento <= hoy)
                     .sort((a, b) => b.fechaLanzamiento.localeCompare(a.fechaLanzamiento)).slice(0, 6);
-  // Los 6 mejor valorados lanzados antes de 2017 (sin repetir los que ya salen en "mejor valorados")
   const idsPopulares = populares.map(j => j.id);
   const clasicos = js.filter(j => j.fechaLanzamiento && j.fechaLanzamiento < "2017-01-01" && !idsPopulares.includes(j.id))
                      .sort((a, b) => b.puntuacion - a.puntuacion).slice(0, 6);
@@ -314,16 +256,11 @@ function inicio(js) {
   }).join(""));
 }
 
-
-/* ---------------------------------------------------------------------
-   5. PÁGINA DE GÉNEROS
-   --------------------------------------------------------------------- */
 function paginaGeneros(js) {
-  const usados = [];   // portadas ya elegidas, para no repetir imagen en varios géneros
+  const usados = [];
   $("#lista-generos").html(GENEROS.map(function (g) {
     const delGenero = js.filter(j => j.generos.includes(g))
                         .sort((a, b) => b.puntuacion - a.puntuacion);
-    // Primer juego del género (de mayor a menor nota) que aún no se haya usado
     const elegido = delGenero.find(j => !usados.includes(j.id)) || delGenero[0];
     usados.push(elegido.id);
     const n = delGenero.length;
@@ -341,12 +278,6 @@ function paginaGeneros(js) {
   }).join(""));
 }
 
-
-/* ---------------------------------------------------------------------
-   5b. AMBIENTE NAVIDEÑO (del 1 de diciembre al 6 de enero)
-   Luces, copos de nieve, gorro en el logo y una franja con cupón.
-   Se puede forzar con ?navidad=1 (o quitar con ?navidad=0) y desde el pie de página.
-   --------------------------------------------------------------------- */
 function esTemporadaNavidena() {
   const hoy = new Date();
   return hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6);
@@ -366,17 +297,14 @@ function navidadActiva() {
 function adornosNavidad() {
   $("body").addClass("navidad");
 
-  // Luces bajo el menú
   $("header").append('<div class="luces" aria-hidden="true"></div>');
 
-  // Gorro de Papá Noel sobre el logo
   $(".brand").append(
     '<svg class="gorro" viewBox="0 0 40 30" width="30" height="22" aria-hidden="true">' +
     '<path d="M4 26C6 10 18 2 32 6c-4 4-6 12-4 20z" fill="#e63946"/>' +
     '<rect x="2" y="23" width="30" height="7" rx="3.5" fill="#fff"/>' +
     '<circle cx="33" cy="6" r="4.5" fill="#fff"/></svg>');
 
-  // Franja con el cupón (se puede cerrar y no vuelve a salir en esta sesión)
   let cerrada = false;
   try { cerrada = sessionStorage.getItem("gv-franja") === "1"; } catch (e) {}
   if (!cerrada) {
@@ -392,10 +320,8 @@ function adornosNavidad() {
     $("header").after($franja);
   }
 
-  // Mensaje en el pie
   $("footer .container").prepend('<p class="felicitacion mb-2">Felices fiestas de parte del equipo de GameVault</p>');
 
-  // Nieve (solo si el usuario no ha pedido reducir el movimiento)
   if (!MENOS_MOVIMIENTO) {
     const copos = [];
     for (let i = 0; i < 32; i++) {
@@ -417,7 +343,7 @@ function quitarAdornosNavidad() {
 
 function botonNavidad() {
   const $b = $("#btn-navidad");
-  if (!esTemporadaNavidena() && !$("body").hasClass("navidad")) return;   // fuera de temporada solo aparece si se forzó
+  if (!esTemporadaNavidena() && !$("body").hasClass("navidad")) return;
   $b.removeClass("d-none").text($("body").hasClass("navidad") ? "Quitar adornos navideños" : "Poner adornos navideños");
 }
 
@@ -428,17 +354,12 @@ $(document).on("click", "#btn-navidad", function () {
   botonNavidad();
 });
 
-
-/* ---------------------------------------------------------------------
-   6. ARRANQUE COMÚN (cuando el documento está listo)
-   --------------------------------------------------------------------- */
 function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema);
   $("#tema").text(tema === "dark" ? "Modo claro" : "Modo oscuro");
 }
 
 $(function () {
-  // Tema claro / oscuro con memoria
   let tema = document.documentElement.getAttribute("data-bs-theme") || "dark";
   aplicarTema(tema);
   $("#tema").on("click", function () {
@@ -452,19 +373,16 @@ $(function () {
   if (navidadActiva()) adornosNavidad();
   botonNavidad();
 
-  // Botón "volver arriba": aparece al bajar y sube con animación
   $("body").append('<button id="arriba" type="button" aria-label="Volver arriba">&#8593;</button>');
   $(window).on("scroll", function () { $("#arriba").toggleClass("visible", $(window).scrollTop() > 400); });
   $("#arriba").on("click", function () {
     $("html, body").animate({ scrollTop: 0 }, MENOS_MOVIMIENTO ? 0 : 400);
   });
 
-  // Cada página arranca su propia carga de datos
   if ($("#hero").length)         cargarJuegos(inicio);
   if ($("#lista-generos").length) cargarJuegos(paginaGeneros);
 });
 
-// Si algo falla al construir la ficha, se muestra un aviso en lugar de una página vacía
 window.addEventListener("error", function () {
   const $d = $("#detalle");
   if ($d.length && !$d.children().length) {

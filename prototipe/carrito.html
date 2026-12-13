@@ -8,12 +8,10 @@
   <meta name="theme-color" content="#0b0d17">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-  <!-- Se aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
   <script>
     try { var t = localStorage.getItem("gv-tema"); if (t) document.documentElement.setAttribute("data-bs-theme", t); } catch (e) {}
   </script>
 
-  <!-- Bootstrap 5 y estilos propios -->
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css?v=1797182294">
   <link rel="stylesheet" href="css/responsive.css?v=1797182294">
@@ -21,7 +19,6 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- ============ CABECERA Y MENÚ DE NAVEGACIÓN ============ -->
   <header class="sticky-top">
     <nav class="navbar navbar-expand-xl" aria-label="Menú principal">
       <div class="container">
@@ -58,14 +55,12 @@
     </nav>
   </header>
 
-  <!-- ============ CONTENIDO PRINCIPAL ============ -->
   <main id="contenido" class="container py-4">
     <noscript><div class="alert alert-warning">Esta web necesita JavaScript para cargar el catálogo de juegos.</div></noscript>
 
     <h1 class="h2 mb-3">Carrito</h1>
     <div id="carrito"></div>
 
-    <!-- Ventana de pago simulado (paso 1) y confirmación del pedido (paso 2) -->
     <div class="modal fade" id="modal-pedido" tabindex="-1" aria-labelledby="t-pedido" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -74,7 +69,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
           </div>
 
-          <!-- Paso 1: datos y pago -->
           <form id="form-pago" novalidate>
             <div class="modal-body">
               <div class="alert alert-warning py-2 small" role="note">
@@ -132,7 +126,6 @@
             </div>
           </form>
 
-          <!-- Paso 2: confirmación -->
           <div id="paso-ok" hidden>
             <div class="modal-body">
               <p class="mb-1">Gracias, <strong id="ok-comprador"></strong>. Tu pedido <strong id="pedido-num"></strong> está confirmado.</p>
@@ -152,7 +145,6 @@
     </div>
   </main>
 
-  <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="py-4 mt-5 text-center text-secondary border-top">
     <div class="container">
       <p class="mb-1">GameVault · Proyecto de Ingeniería Web I · Universidad Alfonso X el Sabio</p>
@@ -161,10 +153,8 @@
     </div>
   </footer>
 
-  <!-- jQuery y Bootstrap (copias locales en /vendor) y scripts propios -->
   <script src="vendor/jquery.min.js"></script>
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <!-- Respaldo de datos: solo se usa si el navegador bloquea el JSON al abrir la web con doble clic (file://) -->
   <script src="data/videojuegos-respaldo.js?v=1797182294"></script>
   <script src="js/main.js?v=1797182294"></script>
   <script src="js/carrito.js?v=1797182294"></script>

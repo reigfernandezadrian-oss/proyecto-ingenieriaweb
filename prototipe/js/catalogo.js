@@ -1,23 +1,16 @@
-/* =====================================================================
-   GameVault · catalogo.js
-   Catálogo con búsqueda, filtros y ordenación en tiempo real.
-   ===================================================================== */
 $(function () {
   cargarJuegos(function (js) {
     const params = new URLSearchParams(location.search);
 
-    // 1) Rellenar los desplegables con los datos
     GENEROS.forEach(g => $("#fg").append(new Option(g, g)));
     [...new Set(js.flatMap(j => j.plataformas))].sort()
       .forEach(p => $("#fp").append(new Option(p, p)));
 
-    // 2) Valores iniciales que llegan por la URL (por ejemplo ?genero=RPG)
     $("#q").val(params.get("q") || "");
     if (GENEROS.includes(params.get("genero"))) $("#fg").val(params.get("genero"));
     if (["puntuacion", "nombre", "fecha", "precio"].includes(params.get("orden"))) $("#orden").val(params.get("orden"));
     if (params.get("favoritos") === "1") $("#solofav").prop("checked", true);
 
-    // 3) Filtrar, ordenar y pintar
     function pintar() {
       const texto   = $("#q").val().trim().toLowerCase();
       const genero  = $("#fg").val();
@@ -25,7 +18,7 @@ $(function () {
       const orden   = $("#orden").val();
       const minimo  = Number($("#nota-min").val());
       const soloFav = $("#solofav").is(":checked");
-      const maxPrecio = Number($("#precio-max").val());   // 70 = sin límite
+      const maxPrecio = Number($("#precio-max").val());
 
       $("#nota-min-valor").text(nota(minimo));
       $("#precio-max-valor").text(maxPrecio >= 70 ? "sin límite" : precio(maxPrecio));
@@ -45,7 +38,6 @@ $(function () {
 
       $("#contador").text(resultado.length + (resultado.length === 1 ? " resultado" : " resultados"));
 
-      // Mensaje adaptado a la situación cuando no hay resultados
       let vacio = "Ningún juego coincide con los filtros. Prueba a pulsar «Limpiar filtros».";
       if (soloFav && getFavsVacios()) vacio = "Todavía no tienes favoritos. Pulsa el corazón de cualquier juego para guardarlo aquí.";
 
@@ -55,11 +47,10 @@ $(function () {
 
     function getFavsVacios() { return getFavs().length === 0; }
 
-    // 4) Eventos: cada cambio vuelve a pintar
     $("#q, #nota-min, #precio-max").on("input", pintar);
     $("#fg, #fp, #orden, #solofav").on("change", pintar);
     $(document).on("favsCambian", function () {
-      if ($("#solofav").is(":checked")) pintar();   // al quitar un favorito, desaparece de la lista
+      if ($("#solofav").is(":checked")) pintar();
     });
     $("#limpiar").on("click", function () {
       $("#q").val("");

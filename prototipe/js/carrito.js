@@ -1,17 +1,11 @@
-/* =====================================================================
-   GameVault · carrito.js
-   Carrito de compra FICTICIO: calcula totales, cupón e IVA, pero no hay
-   pagos ni servidor. Los datos se guardan en localStorage (gv-carro).
-   ===================================================================== */
 $(function () {
-  const IVA = 0.21;            // el precio ya incluye IVA: solo se desglosa
-  const CUPONES = { UAX10: 0.10, NAVIDAD15: 0.15 };   // cupones de ejemplo (porcentaje de descuento)
-  let cupon = "";              // cupón aplicado ("" = ninguno)
+  const IVA = 0.21;
+  const CUPONES = { UAX10: 0.10, NAVIDAD15: 0.15 };
+  let cupon = "";
   let mensajeCupon = "";
 
   cargarJuegos(function (js) {
 
-    // Une cada línea del carrito con los datos de su juego (si el juego ya no existe, se ignora)
     function lineas() {
       return getCarro()
         .map(x => ({ juego: js.find(j => j.id === x.id), cant: x.cant }))
@@ -28,7 +22,6 @@ $(function () {
       return { subtotal, descuento, total, iva };
     }
 
-    // ---------- Pintar la página ----------
     function pintar() {
       const ls = lineas();
       if (!ls.length) {
@@ -90,7 +83,6 @@ $(function () {
         </div>`);
     }
 
-    // ---------- Eventos (delegados sobre #carrito, que se repinta) ----------
     function cambiarCantidad(id, delta) {
       const carro = getCarro();
       const linea = carro.find(x => x.id === id);
@@ -106,7 +98,7 @@ $(function () {
       .on("click", ".quitar", function () {
         const $fila = $(this).closest(".linea");
         const id = Number($fila.data("id"));
-        $fila.fadeOut(MENOS_MOVIMIENTO ? 0 : 200, function () {   // la línea se desvanece y luego se borra
+        $fila.fadeOut(MENOS_MOVIMIENTO ? 0 : 200, function () {
           guardarCarro(getCarro().filter(x => x.id !== id));
           pintar();
         });
@@ -126,7 +118,6 @@ $(function () {
         $("#msg-cupon").toggleClass("text-success", valido).toggleClass("text-danger", !valido);
       })
       .on("click", "#finalizar", function () {
-        // Se abre la ventana de pago (paso 1) y se oculta la confirmación (paso 2)
         const t = calcular(lineas());
         $("#form-pago")[0].reset();
         $("#form-pago .is-invalid, #form-pago .is-valid").removeClass("is-invalid is-valid");
@@ -134,19 +125,16 @@ $(function () {
         $("#paso-ok").prop("hidden", true);
         $("#t-pedido").text("Finalizar compra");
         $("#pago-total").text(precio(t.total));
-        const gratis = t.total === 0;                       // un pedido gratuito no necesita método de pago
+        const gratis = t.total === 0;
         $("#bloque-metodo, #campos-tarjeta").prop("hidden", gratis);
         $("#campos-tarjeta").prop("hidden", gratis || $("input[name=metodo]:checked").val() !== "tarjeta");
         bootstrap.Modal.getOrCreateInstance($("#modal-pedido")[0]).show();
       });
 
-    // ---------- Pago simulado: formato y validación del formulario ----------
-    // Solo se muestran los campos de tarjeta si el método elegido es "tarjeta"
     $("input[name=metodo]").on("change", function () {
       $("#campos-tarjeta").prop("hidden", $("input[name=metodo]:checked").val() !== "tarjeta");
     });
 
-    // Formato automático: "1234567812345678" -> "1234 5678 1234 5678" y "1226" -> "12/26"
     $("#p-tarjeta").on("input", function () {
       const digitos = $(this).val().replace(/\D/g, "").slice(0, 16);
       $(this).val(digitos.replace(/(.{4})/g, "$1 ").trim());
@@ -188,7 +176,6 @@ $(function () {
       if ($("#form-pago").data("intentado")) validarPago(calcular(lineas()).total === 0);
     });
 
-    // Clave de ejemplo con formato XXXX-XXXX-XXXX
     function claveAleatoria() {
       const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let partes = [];
@@ -209,7 +196,6 @@ $(function () {
         $(this).find(".is-invalid").first().trigger("focus");
         return;
       }
-      // Paso 2: confirmación con número de pedido y claves de ejemplo
       $("#ok-comprador").text($("#p-nombre").val().trim());
       $("#ok-email").text($("#p-email").val().trim());
       $("#pedido-num").text("GV-" + String(Math.floor(100000 + Math.random() * 900000)));
@@ -226,9 +212,8 @@ $(function () {
       $("#paso-ok").prop("hidden", false);
     });
 
-    // Si se cierra la ventana con el pedido ya confirmado, el carrito se vacía (compra "realizada")
     $("#modal-pedido").on("hidden.bs.modal", function () {
-      if ($("#paso-ok").prop("hidden")) return;     // cerró sin pagar: el carrito se conserva
+      if ($("#paso-ok").prop("hidden")) return;
       guardarCarro([]);
       cupon = ""; mensajeCupon = "";
       pintar();

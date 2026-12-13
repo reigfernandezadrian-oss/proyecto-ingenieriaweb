@@ -1,11 +1,4 @@
-/* =====================================================================
-   GameVault · detalle.js
-   Ficha de un juego. El juego se elige con el parámetro de la URL:
-   detalle.html?id=4  ->  Elden Ring
-   Incluye: carrito, galería con visor ampliado, tráiler y relacionados.
-   ===================================================================== */
 
-// Extrae el identificador de un vídeo de YouTube a partir de un enlace o del propio id
 function idYoutube(texto) {
   const t = String(texto || "").trim();
   const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
@@ -13,7 +6,6 @@ function idYoutube(texto) {
   return /^[\w-]{11}$/.test(t) ? t : "";
 }
 
-// Comprueba qué imágenes de la galería existen de verdad y avisa con la lista de las válidas
 function comprobarImagenes(rutas, cuandoAcabe) {
   const validas = [];
   let pendientes = rutas.length;
@@ -35,22 +27,19 @@ $(function () {
     const id = Number(new URLSearchParams(location.search).get("id"));
     const j = js.find(x => x.id === id);
 
-    // Si el id no existe, se avisa y se ofrece volver
     if (!j) {
       $("#detalle").html('<div class="alert alert-warning">Juego no encontrado. <a href="catalogo.html">Volver al catálogo</a></div>');
       return;
     }
 
-    // Título de la pestaña y descripción adaptados al juego
     document.title = j.nombre + " | GameVault";
     $('meta[name="description"]').attr("content", j.nombre + ": " + j.descripcion);
 
     const fecha = j.fechaLanzamiento
       ? new Date(j.fechaLanzamiento + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })
       : "Fecha por confirmar";
-    const fondo = encodeURI(j.banner || j.imagen);   // imagen de fondo de la cabecera
+    const fondo = encodeURI(j.banner || j.imagen);
 
-    // Juegos relacionados: los que comparten más géneros con este
     const relacionados = js
       .filter(x => x.id !== j.id)
       .map(x => ({ juego: x, comunes: x.generos.filter(g => j.generos.includes(g)).length }))
@@ -59,7 +48,6 @@ $(function () {
       .slice(0, 6)
       .map(x => x.juego);
 
-    // Tráiler: vídeo incrustado si hay enlace en el JSON; si no, botón de búsqueda en YouTube
     const video = idYoutube(j.trailer);
     const busqueda = "https://www.youtube.com/results?search_query=" + encodeURIComponent(j.nombre + " tráiler oficial");
     const htmlTrailer = video
@@ -140,10 +128,8 @@ $(function () {
 
     pintarTarjetas("#relacionados", relacionados, "No hay juegos relacionados.");
 
-    // La barra de puntuación se llena con una animación de jQuery
     $(".barra-nota").animate({ width: (j.puntuacion * 10) + "%" }, MENOS_MOVIMIENTO ? 0 : 900);
 
-    // Botón de favoritos de la ficha
     function textoBoton() {
       $("#btn-fav").text(esFav(j.id) ? "Quitar de favoritos" : "Añadir a favoritos");
     }
@@ -153,13 +139,11 @@ $(function () {
       textoBoton();
     });
 
-    // Botón de carrito
     $("#btn-carro").on("click", function () { anadirAlCarro(j.id, j.nombre); });
 
-    // ---------- Galería: banner + imágenes de la galería que existan de verdad ----------
     const candidatas = [...new Set(j.galeria.concat(j.banner ? [j.banner] : []))].filter(r => r !== j.imagen);
     comprobarImagenes(candidatas, function (imagenes) {
-      if (!imagenes.length) return;      // sin imágenes válidas, la sección sigue oculta
+      if (!imagenes.length) return;
 
       $("#miniaturas").html(imagenes.map((ruta, i) => `
         <div class="col">
@@ -169,7 +153,6 @@ $(function () {
         </div>`).join(""));
       $("#galeria").prop("hidden", false);
 
-      // Visor ampliado: ventana modal de Bootstrap con un carrusel dentro
       $("body").append(`
         <div class="modal fade" id="visor" tabindex="-1" aria-label="Galería de ${j.nombre}" aria-hidden="true">
           <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -197,7 +180,6 @@ $(function () {
           </div>
         </div>`);
 
-      // Al pulsar una miniatura se abre el visor justo en esa imagen
       $("#miniaturas").on("click", ".miniatura", function () {
         const i = Number($(this).data("indice"));
         $("#carrusel-visor .carousel-item").removeClass("active").eq(i).addClass("active");

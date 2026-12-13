@@ -1,13 +1,3 @@
-/* =====================================================================
-   GameVault · responsive.css
-   Diseño adaptable con enfoque "de escritorio hacia móvil".
-   Puntos de corte (los mismos que usa Bootstrap):
-     < 1200px  ordenador pequeño
-     <  992px  tablet horizontal
-     <  768px  tablet vertical
-     <  576px  móvil
-   ===================================================================== */
-
 @media (max-width: 1199.98px) {
   .navbar form { margin-top: .5rem; }
   .hero-cont { padding: 40px 40px 36px; }

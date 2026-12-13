@@ -1,4 +1,3 @@
-// Copia de videojuegos.json. Se genera automáticamente; la fuente principal sigue siendo el JSON.
 window.JUEGOS_RESPALDO = [
  {
   "id": 1,

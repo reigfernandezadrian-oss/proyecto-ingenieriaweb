@@ -1,20 +1,9 @@
-/* =====================================================================
-   GameVault · style.css
-   1. Variables de color (tema oscuro y claro)   5. Cifras y secciones
-   2. Base y accesibilidad                        6. Tarjetas de juego
-   3. Menú                                        7. Géneros y chips
-   4. Carrusel                                    8. Ficha de detalle
-                                                  9. Formularios y extras
-   Los ajustes por tamaño de pantalla están en responsive.css
-   ===================================================================== */
-
-/* ---------- 1. Variables de color ---------- */
 :root, [data-bs-theme=dark] {
   --bg: #0b0d17;
   --card: #151a2e;
   --txt: #e8eaf6;
   --mut: #9aa3c7;
-  --azul: #5b8cff;       /* azul más claro en oscuro: buen contraste en texto */
+  --azul: #5b8cff;      
   --azul-fuerte: #2f6bff;
   --mor: #8b3dff;
   --borde: #252b4a;
@@ -29,7 +18,6 @@
   --borde: #d9ddf0;
 }
 
-/* ---------- 2. Base y accesibilidad ---------- */
 body {
   background: var(--bg);
   color: var(--txt);
@@ -41,10 +29,8 @@ a { color: var(--azul); }
 .lead { font-size: 1.1rem; }
 .pagina-texto { max-width: 820px; }
 
-/* Foco visible para quien navega con teclado */
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 
-/* Enlace para saltar el menú (solo aparece al tabular) */
 .saltar {
   position: absolute; left: 8px; top: -60px; z-index: 2000;
   background: var(--azul-fuerte); color: #fff; padding: 8px 14px; border-radius: 8px;
@@ -53,7 +39,6 @@ a { color: var(--azul); }
 
 footer { border-color: var(--borde) !important; }
 
-/* ---------- 3. Menú ---------- */
 .navbar { background: var(--card); border-bottom: 1px solid var(--borde); }
 .navbar .nav-link, .navbar-brand { color: var(--txt); }
 .navbar .nav-link.active, .navbar .nav-link:hover { color: var(--azul); }
@@ -74,7 +59,6 @@ footer { border-color: var(--borde) !important; }
 }
 .btn-gv:hover, .btn-gv:focus { filter: brightness(1.15); color: #fff; }
 
-/* ---------- 4. Carrusel de destacados ---------- */
 .hero { border-radius: 16px; overflow: hidden; background: var(--card); }
 .hero-img { width: 100%; height: clamp(260px, 38vw, 460px); object-fit: cover; display: block; }
 .hero-cont {
@@ -87,7 +71,6 @@ footer { border-color: var(--borde) !important; }
 .hero-cont p { max-width: 60ch; color: #d6daf0; }
 .carousel-indicators { margin-bottom: .6rem; }
 
-/* ---------- 5. Cifras y secciones ---------- */
 .cifras {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
   margin-top: 1.25rem;
@@ -107,7 +90,6 @@ footer { border-color: var(--borde) !important; }
 }
 .cab-seccion h2 { margin: 0; }
 
-/* ---------- 6. Tarjetas de juego ---------- */
 .juego {
   position: relative; height: 100%;
   background: var(--card); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden;
@@ -126,18 +108,15 @@ footer { border-color: var(--borde) !important; }
 }
 .nota-grande { font-size: 1.15rem; padding: 6px 14px; border-radius: 10px; }
 
-/* Precio */
 .precio { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--txt); }
 .precio.gratis { color: #2bb673; }
 .precio-grande { margin: 0; font-size: 1.15rem; background: rgba(0,0,0,.45); color: #fff; padding: 6px 14px; border-radius: 10px; }
 .precio-grande.gratis { color: #5be3a0; }
 
-/* Pie de la tarjeta: precio y botón de carrito (el botón va por encima del enlace de la tarjeta) */
 .pie-tarjeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
 .pie-tarjeta .precio { margin: 0; }
 .add-carro { position: relative; z-index: 3; padding: 2px 12px; font-size: .8rem; }
 
-/* Corazón de favoritos: va por encima del enlace de la tarjeta (z-index) */
 .fav {
   position: absolute; top: 8px; right: 8px; z-index: 3;
   width: 40px; height: 40px; border: 0; border-radius: 50%;
@@ -148,7 +127,6 @@ footer { border-color: var(--borde) !important; }
 .fav:hover { transform: scale(1.15); }
 .fav.on { color: #ff4d7a; }
 
-/* ---------- 7. Géneros y chips ---------- */
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border-radius: 999px; text-decoration: none;
@@ -172,7 +150,6 @@ footer { border-color: var(--borde) !important; }
 .genero-txt small { color: #cfd4ee; }
 .genero:hover { transform: translateY(-4px); border-color: var(--mor); color: #fff; }
 
-/* ---------- 8. Ficha de detalle ---------- */
 .cabecera { position: relative; border-radius: 16px; overflow: hidden; background: var(--card); color: #fff; }
 .cabecera .fondo {
   position: absolute; inset: -20px; background-size: cover; background-position: center;
@@ -192,7 +169,6 @@ footer { border-color: var(--borde) !important; }
 .progress { height: 14px; background: var(--borde); border-radius: 999px; }
 .barra-nota { background: linear-gradient(90deg, var(--azul-fuerte), var(--mor)); }
 
-/* ---------- 9. Formularios y extras ---------- */
 .panel-filtros { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; }
 .form-control, .form-select, .accordion-item { background-color: var(--card); color: var(--txt); border-color: var(--borde); }
 .form-control:focus, .form-select:focus { background-color: var(--card); color: var(--txt); border-color: var(--azul); box-shadow: 0 0 0 .2rem rgba(91,140,255,.3); }
@@ -204,7 +180,6 @@ footer { border-color: var(--borde) !important; }
 .tecnologias { padding-left: 1.1rem; }
 .tecnologias li::marker { color: var(--mor); }
 
-/* Botón volver arriba */
 #arriba {
   position: fixed; left: 16px; bottom: 16px; z-index: 1500;
   width: 44px; height: 44px; border: 0; border-radius: 50%;
@@ -217,7 +192,6 @@ footer { border-color: var(--borde) !important; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- Galería, visor y tráiler (ficha) ---------- */
 .miniatura { display: block; width: 100%; padding: 0; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; background: var(--card); cursor: zoom-in; transition: transform .2s, border-color .2s; }
 .miniatura:hover { transform: translateY(-3px); border-color: var(--azul-fuerte); }
 .miniatura img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -225,7 +199,6 @@ footer { border-color: var(--borde) !important; }
 .trailer { border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); background: #000; }
 .sin-trailer { background: var(--card); border: 1px dashed var(--borde); border-radius: 14px; padding: 24px; text-align: center; color: var(--mut); }
 
-/* ---------- Carrito ---------- */
 .lista-carro { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
 .linea { display: grid; grid-template-columns: 60px 1fr auto 6.5rem auto; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
 .linea:last-child { border-bottom: 0; }
@@ -244,7 +217,6 @@ footer { border-color: var(--borde) !important; }
 .resumen-datos dd { text-align: right; }
 .resumen-datos .total { font-size: 1.25rem; font-weight: 800; border-top: 1px solid var(--borde); padding-top: 8px; margin-top: 4px; }
 
-/* ---------- Ambiente navideño (se activa con la clase "navidad" en el body) ---------- */
 .brand { position: relative; }
 .gorro { position: absolute; left: -9px; top: -10px; transform: rotate(-18deg); pointer-events: none; }
 
@@ -277,22 +249,19 @@ footer { border-color: var(--borde) !important; }
 @keyframes caer  { to { translate: 0 108vh; } }
 @keyframes mecer { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 
-/* Claves de ejemplo del pedido */
 .claves li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--borde); }
 .claves code { color: var(--azul); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   .luces { animation: none; }
 }
-/* ---------- Controles del carrusel más estrechos ---------- */
-/* Por defecto ocupan el 15 % del ancho y tapan el botón "Ver ficha" */
+
 .hero .carousel-control-prev,
 .hero .carousel-control-next {
-  width: 56px;              /* solo lo justo para la flecha */
+  width: 56px;              
   z-index: 2;
 }
 
-/* Hacemos que el área clicable sea solo la flecha, no toda la altura */
 .hero .carousel-control-prev,
 .hero .carousel-control-next {
   top: 50%;

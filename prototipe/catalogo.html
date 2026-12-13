@@ -8,12 +8,10 @@
   <meta name="theme-color" content="#0b0d17">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-  <!-- Se aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
   <script>
     try { var t = localStorage.getItem("gv-tema"); if (t) document.documentElement.setAttribute("data-bs-theme", t); } catch (e) {}
   </script>
 
-  <!-- Bootstrap 5 y estilos propios -->
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css?v=1797182294">
   <link rel="stylesheet" href="css/responsive.css?v=1797182294">
@@ -21,7 +19,6 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- ============ CABECERA Y MENÚ DE NAVEGACIÓN ============ -->
   <header class="sticky-top">
     <nav class="navbar navbar-expand-xl" aria-label="Menú principal">
       <div class="container">
@@ -58,13 +55,11 @@
     </nav>
   </header>
 
-  <!-- ============ CONTENIDO PRINCIPAL ============ -->
   <main id="contenido" class="container py-4">
     <noscript><div class="alert alert-warning">Esta web necesita JavaScript para cargar el catálogo de juegos.</div></noscript>
 
     <h1 class="h2 mb-3">Catálogo</h1>
 
-    <!-- Panel de filtros: cada cambio vuelve a pintar los resultados con jQuery -->
     <section class="panel-filtros" aria-label="Filtros del catálogo">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-md-4">
@@ -112,7 +107,6 @@
     <div id="resultados" class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3"></div>
   </main>
 
-  <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="py-4 mt-5 text-center text-secondary border-top">
     <div class="container">
       <p class="mb-1">GameVault · Proyecto de Ingeniería Web I · Universidad Alfonso X el Sabio</p>
@@ -121,10 +115,8 @@
     </div>
   </footer>
 
-  <!-- jQuery y Bootstrap (copias locales en /vendor) y scripts propios -->
   <script src="vendor/jquery.min.js"></script>
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <!-- Respaldo de datos: solo se usa si el navegador bloquea el JSON al abrir la web con doble clic (file://) -->
   <script src="data/videojuegos-respaldo.js?v=1797182294"></script>
   <script src="js/main.js?v=1797182294"></script>
   <script src="js/catalogo.js?v=1797182294"></script>
