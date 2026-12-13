@@ -1,8 +1,47 @@
-@media (max-width:991.98px){.hero{min-height:280px}}
-@media (max-width:575.98px){
-  .hero{min-height:220px;border-radius:12px}
-  .hero .cont{padding:16px}
-  .hero h1{font-size:1.5rem}
-  .juego .info strong{font-size:.9rem}
-  .portada-det{max-width:220px}
+@media (max-width: 1199.98px) {
+  .navbar form { margin-top: .5rem; }
+  .hero-cont { padding: 40px 40px 36px; }
+}
+
+@media (max-width: 991.98px) {
+  .resumen { position: static; }
+  .cabecera-cont { padding: 22px; }
+  .panel-filtros { padding: 14px; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-cont { padding: 32px 24px 38px; }
+  .cifras { grid-template-columns: repeat(2, 1fr); }
+  .ficha { grid-template-columns: 8rem 1fr; }
+}
+
+@media (max-width: 575.98px) {
+  .linea { grid-template-columns: 60px 1fr; grid-template-areas: "foto info" "cant sub" "quitar quitar"; row-gap: 10px; }
+  .linea img { grid-area: foto; }
+  .linea-info { grid-area: info; }
+  .linea .cantidad { grid-area: cant; justify-self: start; }
+  .linea .subtotal { grid-area: sub; }
+  .linea .quitar { grid-area: quitar; }
+  .pie-tarjeta .add-carro { padding: 2px 8px; }
+  .hero { border-radius: 12px; }
+  .hero-img { height: 320px; }
+  .hero-cont { padding: 24px 16px 40px; }
+  .cab-seccion { flex-direction: column; gap: 2px; }
+  .juego .info { padding: 8px 10px 10px; }
+  .juego .titulo { font-size: .9rem; }
+  .cifra .num { font-size: 1.6rem; }
+  .ficha { grid-template-columns: 1fr; gap: 2px; }
+  .ficha dd { margin-bottom: 10px; }
+  .portada-det { max-width: 220px; }
+  .cabecera-cont { padding: 16px; }
+  .genero { min-height: 160px; }
+  #arriba { width: 40px; height: 40px; }
+  .hero .carousel-control-prev,
+  .hero .carousel-control-next { width: 40px; height: 40px; }
+  .hero .carousel-control-prev { left: 6px; }
+  .hero .carousel-control-next { right: 6px; }
+}
+
+@media (max-width: 575.98px) {
+  .franja-navidad { font-size: .8rem; padding: 8px 38px 8px 10px; }
 }

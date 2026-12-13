@@ -1,74 +1,391 @@
-const GENEROS = ["Acción","Aventura","RPG","Estrategia","Simulación","Deportes","Terror","Carreras","Supervivencia","Mundo abierto"];
-const SIN_IMG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"><rect width="600" height="900" fill="#252b4a"/><text x="300" y="450" fill="#9aa3c7" font-size="40" text-anchor="middle" font-family="sans-serif">Sin imagen</text></svg>');
 
-// ---- Favoritos (localStorage) ----
-function getFavs() { try { return JSON.parse(localStorage.getItem("gv-favs")) || []; } catch (e) { return []; } }
-function esFav(id) { return getFavs().includes(id); }
-function alternarFav(id) {
-  let f = getFavs();
-  f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id);
-  try { localStorage.setItem("gv-favs", JSON.stringify(f)); } catch (e) {}
-  $('.fav[data-id="' + id + '"]').toggleClass("on", f.includes(id));
-  return f.includes(id);
+let GENEROS = [];
+
+const SIN_IMG = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900">' +
+  '<rect width="600" height="900" fill="#252b4a"/>' +
+  '<text x="300" y="450" fill="#9aa3c7" font-size="40" text-anchor="middle" font-family="sans-serif">Sin imagen</text></svg>');
+
+const MENOS_MOVIMIENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function getFavs() {
+  try { return JSON.parse(localStorage.getItem("gv-favs")) || []; }
+  catch (e) { return []; }
 }
 
-// ---- Datos y tarjetas ----
-function cargarJuegos(callback) {
-  $.getJSON("data/videojuegos.json").done(callback).fail(function () {
-    $("main").prepend('<div class="alert alert-danger">No se han podido cargar los datos. Abre la web con Live Server o GitHub Pages.</div>');
-  });
+function esFav(id) {
+  return getFavs().includes(id);
 }
-function tarjeta(j) {
-  return `<div class="col"><a class="juego" href="detalle.html?id=${j.id}">
-    <span class="fav ${esFav(j.id) ? "on" : ""}" data-id="${j.id}" role="button" aria-label="Favorito">♥</span>
-    <img src="${j.imagen}" alt="Portada de ${j.nombre}" loading="lazy" onerror="this.onerror=null;this.src=SIN_IMG">
-    <div class="info"><div class="d-flex justify-content-between align-items-start gap-2"><strong>${j.nombre}</strong><span class="nota">${j.puntuacion.toFixed(1)}</span></div>
-    <small class="text-secondary">${j.generos.join(" · ")}</small></div></a></div>`;
+
+function alternarFav(id, nombre) {
+  let favs = getFavs();
+  const yaEra = favs.includes(id);
+  favs = yaEra ? favs.filter(x => x !== id) : favs.concat(id);
+  try { localStorage.setItem("gv-favs", JSON.stringify(favs)); } catch (e) {}
+
+  pintarFav(id, !yaEra);
+  actualizarContadorFavs();
+  aviso(nombre + (yaEra ? " se ha quitado de favoritos" : " se ha añadido a favoritos"));
+  $(document).trigger("favsCambian");
+  return !yaEra;
 }
-$(document).on("click", ".fav", function (e) {
-  e.preventDefault(); e.stopPropagation();
-  alternarFav(Number($(this).data("id")));
+
+function pintarFav(id, activo) {
+  $('.fav[data-id="' + id + '"]')
+    .toggleClass("on", activo)
+    .attr("aria-pressed", activo);
+}
+
+function actualizarContadorFavs() {
+  const n = getFavs().length;
+  $("#num-favs").text(n).toggleClass("d-none", n === 0);
+}
+
+function aviso(texto) {
+  if ($("#avisos").length === 0) {
+    $("body").append('<div id="avisos" class="toast-container position-fixed bottom-0 end-0 p-3"></div>');
+  }
+  const $toast = $(
+    '<div class="toast text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">' +
+    '<div class="d-flex"><div class="toast-body"></div>' +
+    '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>' +
+    '</div></div>');
+  $toast.find(".toast-body").text(texto);
+  $("#avisos").append($toast);
+  $toast.on("hidden.bs.toast", function () { $toast.remove(); });
+  new bootstrap.Toast($toast[0], { delay: 2200 }).show();
+}
+
+$(document).on("click", ".fav", function () {
+  alternarFav(Number($(this).data("id")), String($(this).data("nombre")));
 });
 
-// ---- Páginas ----
-function inicio(js) {
-  const dest = js.filter(j => j.destacado);
-  const ban = dest[Math.floor(Math.random() * dest.length)] || js[0];
-  $("#banner").css("background-image", `url('${ban.banner || ban.imagen}')`).html(
-    `<div class="cont"><span class="nota">Destacado</span><h1 class="mt-2">${ban.nombre}</h1>
-     <p class="d-none d-md-block col-md-8">${ban.descripcion}</p><a href="detalle.html?id=${ban.id}" class="btn btn-gv">Ver ficha</a></div>`);
-  const hoy = new Date().toISOString().slice(0, 10);
-  const pop = [...js].sort((a, b) => b.puntuacion - a.puntuacion).slice(0, 5);
-  const ult = js.filter(j => j.fechaLanzamiento <= hoy).sort((a, b) => b.fechaLanzamiento.localeCompare(a.fechaLanzamiento)).slice(0, 5);
-  const prox = js.filter(j => j.fechaLanzamiento > hoy);
-  $("#populares").html(pop.map(j => tarjeta(j)).join(""));
-  $("#ultimos").html(ult.map(j => tarjeta(j)).join(""));
-  $("#proximos").html(prox.length ? prox.map(j => tarjeta(j)).join("") : '<p class="col-12 text-secondary">No hay próximos lanzamientos en el catálogo por ahora.</p>');
-  $("#chips-generos").html(GENEROS.map(g => `<a class="btn btn-outline-primary btn-sm" href="catalogo.html?genero=${encodeURIComponent(g)}">${g}</a>`).join(" "));
+function getCarro() {
+  try { return JSON.parse(localStorage.getItem("gv-carro")) || []; }
+  catch (e) { return []; }
 }
-function paginaGeneros(js) {
-  $("#lista-generos").html(GENEROS.map(g => {
+
+function guardarCarro(carro) {
+  try { localStorage.setItem("gv-carro", JSON.stringify(carro)); } catch (e) {}
+  actualizarContadorCarro();
+}
+
+function anadirAlCarro(id, nombre) {
+  const carro = getCarro();
+  const linea = carro.find(x => x.id === id);
+  if (linea) linea.cant = Math.min(linea.cant + 1, 9);
+  else carro.push({ id: id, cant: 1 });
+  guardarCarro(carro);
+  aviso(nombre + " se ha añadido al carrito");
+}
+
+function actualizarContadorCarro() {
+  const n = getCarro().reduce((suma, x) => suma + x.cant, 0);
+  $("#num-carro").text(n).toggleClass("d-none", n === 0);
+}
+
+$(document).on("click", ".add-carro", function () {
+  anadirAlCarro(Number($(this).data("id")), String($(this).data("nombre")));
+});
+
+function cargarJuegos(callback) {
+  function listo(datos) { callback(normalizar(JSON.parse(JSON.stringify(datos)))); }
+
+  $.ajax({ url: "data/videojuegos.json", dataType: "json", cache: false })
+    .done(listo)
+    .fail(function () {
+      if (window.JUEGOS_RESPALDO) {
+        listo(window.JUEGOS_RESPALDO);
+      } else {
+        $("main").prepend(
+          '<div class="alert alert-danger" role="alert">No se han podido cargar los datos. ' +
+          'Abre la web con Live Server o desde GitHub Pages.</div>');
+      }
+    });
+}
+
+function familiaPlataforma(texto) {
+  const t = String(texto).toLowerCase();
+  if (t.includes("playstation") || /^ps\d?$/.test(t.trim())) return "PlayStation";
+  if (t.includes("xbox"))                                      return "Xbox";
+  if (t.includes("switch") || t.includes("nintendo"))          return "Nintendo";
+  if (t.includes("android") || t.includes("ios") || t.includes("móvil") || t.includes("movil")) return "Móvil";
+  if (t.includes("pc") || t.includes("windows") || t.includes("steam"))                         return "PC";
+  return String(texto).trim();
+}
+
+function aLista(valor) {
+  if (Array.isArray(valor)) return valor.map(x => String(x).trim()).filter(Boolean);
+  if (!valor) return [];
+  return String(valor).split(/[\/,]/).map(x => x.trim()).filter(Boolean);
+}
+
+function normalizar(js) {
+  js.forEach(function (j) {
+    j.fechaLanzamiento = j.fechaLanzamiento || j.fecha_lanzamiento || "";
+    j.generos     = [...new Set(aLista(j.generos))];
+    j.plataformas = [...new Set(aLista(j.plataformas).map(familiaPlataforma))];
+    j.modo        = aLista(j.modo);
+    j.galeria     = aLista(j.galeria);
+    j.trailer     = j.trailer || "";
+    j.puntuacion  = Number(j.puntuacion) || 0;
+    j.precio      = (j.precio === undefined || j.precio === null || isNaN(Number(j.precio))) ? null : Number(j.precio);
+  });
+
+  const cuenta = {};
+  js.forEach(j => j.generos.forEach(g => cuenta[g] = (cuenta[g] || 0) + 1));
+  GENEROS = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"));
+  return js;
+}
+
+function nota(n, decimales = 1) {
+  return n.toFixed(decimales).replace(".", ",");
+}
+
+function precio(n) {
+  if (n === null) return "Precio por confirmar";
+  return n === 0 ? "Gratis" : n.toFixed(2).replace(".", ",") + " €";
+}
+
+function tarjeta(j) {
+  const fav = esFav(j.id);
+  return `
+    <div class="col">
+      <article class="juego">
+        <button type="button" class="fav ${fav ? "on" : ""}" data-id="${j.id}" data-nombre="${j.nombre}"
+                aria-pressed="${fav}" aria-label="Favorito: ${j.nombre}">♥</button>
+        <img src="${j.imagen}" alt="Portada de ${j.nombre}" width="600" height="900" loading="lazy"
+             onerror="this.onerror=null;this.src=SIN_IMG">
+        <div class="info">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <a class="titulo stretched-link" href="detalle.html?id=${j.id}">${j.nombre}</a>
+            <span class="nota" title="Puntuación">${nota(j.puntuacion)}</span>
+          </div>
+          <small class="text-secondary d-block">${j.generos.join(", ")}</small>
+          <div class="pie-tarjeta">
+            <span class="precio ${j.precio === 0 ? "gratis" : ""}">${precio(j.precio)}</span>
+            ${j.precio === null ? "" : `<button type="button" class="add-carro btn btn-sm btn-gv" data-id="${j.id}"
+                data-nombre="${j.nombre}" aria-label="Añadir ${j.nombre} al carrito">Añadir</button>`}
+          </div>
+        </div>
+      </article>
+    </div>`;
+}
+
+function pintarTarjetas(selector, lista, vacio) {
+  const html = lista.length
+    ? lista.map(tarjeta).join("")
+    : '<p class="col-12 text-secondary">' + vacio + '</p>';
+  $(selector).html(html);
+}
+
+function carrusel(destacados) {
+  if (!destacados.length) return;
+  let indicadores = "", diapositivas = "";
+  destacados.forEach(function (j, i) {
+    const activo = i === 0 ? "active" : "";
+    indicadores += `<button type="button" data-bs-target="#carrusel" data-bs-slide-to="${i}"
+        class="${activo}" ${i === 0 ? 'aria-current="true"' : ""} aria-label="Juego destacado ${i + 1}"></button>`;
+    diapositivas += `
+      <div class="carousel-item ${activo}">
+        <img class="hero-img" src="${j.banner || j.imagen}" alt="Imagen promocional de ${j.nombre}"
+             ${i === 0 ? "" : 'loading="lazy"'}>
+        <div class="hero-cont">
+          <span class="nota">Destacado</span>
+          <h2 class="mt-2">${j.nombre}</h2>
+          <p class="d-none d-md-block">${j.descripcion}</p>
+          <a href="detalle.html?id=${j.id}" class="btn btn-gv">Ver ficha</a>
+        </div>
+      </div>`;
+  });
+  $("#hero").html(`
+    <div id="carrusel" class="carousel slide hero" ${MENOS_MOVIMIENTO ? "" : 'data-bs-ride="carousel"'} data-bs-interval="6000">
+      <div class="carousel-indicators">${indicadores}</div>
+      <div class="carousel-inner">${diapositivas}</div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>`);
+}
+
+function contar($elemento, destino, decimales) {
+  $({ n: 0 }).animate({ n: destino }, {
+    duration: MENOS_MOVIMIENTO ? 0 : 1200,
+    step: function (valor) { $elemento.text(nota(valor, decimales)); },
+    complete: function () { $elemento.text(nota(destino, decimales)); }
+  });
+}
+
+function cifras(js) {
+  const plataformas = [...new Set(js.flatMap(j => j.plataformas))];
+  const media = js.reduce((suma, j) => suma + j.puntuacion, 0) / js.length;
+  const datos = [
+    { valor: js.length,         dec: 0, texto: "juegos en el catálogo" },
+    { valor: GENEROS.length,    dec: 0, texto: "géneros" },
+    { valor: plataformas.length, dec: 0, texto: "familias de plataformas" },
+    { valor: media,             dec: 1, texto: "nota media" }
+  ];
+  $("#cifras").html(datos.map(d =>
+    `<div class="cifra"><strong class="num">0</strong><span>${d.texto}</span></div>`).join(""));
+  $("#cifras .num").each(function (i) { contar($(this), datos[i].valor, datos[i].dec); });
+}
+
+function inicio(js) {
+  carrusel(js.filter(j => j.destacado));
+  cifras(js);
+
+  const hoy = new Date().toISOString().slice(0, 10);
+
+  const populares = [...js].sort((a, b) => b.puntuacion - a.puntuacion).slice(0, 6);
+  const ultimos = js.filter(j => j.fechaLanzamiento && j.fechaLanzamiento <= hoy)
+                    .sort((a, b) => b.fechaLanzamiento.localeCompare(a.fechaLanzamiento)).slice(0, 6);
+  const idsPopulares = populares.map(j => j.id);
+  const clasicos = js.filter(j => j.fechaLanzamiento && j.fechaLanzamiento < "2017-01-01" && !idsPopulares.includes(j.id))
+                     .sort((a, b) => b.puntuacion - a.puntuacion).slice(0, 6);
+
+  pintarTarjetas("#populares", populares, "No hay juegos que mostrar.");
+  pintarTarjetas("#ultimos", ultimos, "No hay juegos que mostrar.");
+  pintarTarjetas("#clasicos", clasicos, "No hay juegos que mostrar.");
+
+  $("#chips-generos").html(GENEROS.map(function (g) {
     const n = js.filter(j => j.generos.includes(g)).length;
-    return `<div class="col"><a class="genero" href="catalogo.html?genero=${encodeURIComponent(g)}"><h2 class="h5">${g}</h2><span class="text-secondary">${n} ${n === 1 ? "juego" : "juegos"}</span></a></div>`;
+    return `<a class="chip" href="catalogo.html?genero=${encodeURIComponent(g)}">${g} <span>${n}</span></a>`;
   }).join(""));
 }
 
-// ---- Arranque común: tema, menú activo y páginas ----
-function aplicarTema(t) {
-  document.documentElement.setAttribute("data-bs-theme", t);
-  $("#tema").text(t === "dark" ? "Modo claro" : "Modo oscuro");
+function paginaGeneros(js) {
+  const usados = [];
+  $("#lista-generos").html(GENEROS.map(function (g) {
+    const delGenero = js.filter(j => j.generos.includes(g))
+                        .sort((a, b) => b.puntuacion - a.puntuacion);
+    const elegido = delGenero.find(j => !usados.includes(j.id)) || delGenero[0];
+    usados.push(elegido.id);
+    const n = delGenero.length;
+    return `
+      <div class="col">
+        <a class="genero" href="catalogo.html?genero=${encodeURIComponent(g)}">
+          <img src="${elegido.imagen}" alt="" loading="lazy" onerror="this.onerror=null;this.src=SIN_IMG">
+          <div class="genero-txt">
+            <h2 class="h4">${g}</h2>
+            <span>${n} ${n === 1 ? "juego" : "juegos"}</span>
+            <small>Destacado: ${elegido.nombre} (${nota(elegido.puntuacion)})</small>
+          </div>
+        </a>
+      </div>`;
+  }).join(""));
 }
+
+function esTemporadaNavidena() {
+  const hoy = new Date();
+  return hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6);
+}
+
+function navidadActiva() {
+  const param = new URLSearchParams(location.search).get("navidad");
+  try {
+    if (param === "1" || param === "0") localStorage.setItem("gv-navidad", param);
+    const pref = localStorage.getItem("gv-navidad");
+    if (pref === "1") return true;
+    if (pref === "0") return false;
+  } catch (e) {}
+  return esTemporadaNavidena();
+}
+
+function adornosNavidad() {
+  $("body").addClass("navidad");
+
+  $("header").append('<div class="luces" aria-hidden="true"></div>');
+
+  $(".brand").append(
+    '<svg class="gorro" viewBox="0 0 40 30" width="30" height="22" aria-hidden="true">' +
+    '<path d="M4 26C6 10 18 2 32 6c-4 4-6 12-4 20z" fill="#e63946"/>' +
+    '<rect x="2" y="23" width="30" height="7" rx="3.5" fill="#fff"/>' +
+    '<circle cx="33" cy="6" r="4.5" fill="#fff"/></svg>');
+
+  let cerrada = false;
+  try { cerrada = sessionStorage.getItem("gv-franja") === "1"; } catch (e) {}
+  if (!cerrada) {
+    const $franja = $(
+      '<div class="franja-navidad" role="note">' +
+      '<span>Felices fiestas: usa el cupón <strong>NAVIDAD15</strong> en tu carrito y llévate un 15&nbsp;% de descuento. ' +
+      '<a href="carrito.html">Ir al carrito</a></span>' +
+      '<button type="button" class="btn-close btn-close-white" aria-label="Cerrar aviso"></button></div>');
+    $franja.find("button").on("click", function () {
+      try { sessionStorage.setItem("gv-franja", "1"); } catch (e) {}
+      $franja.slideUp(MENOS_MOVIMIENTO ? 0 : 200);
+    });
+    $("header").after($franja);
+  }
+
+  $("footer .container").prepend('<p class="felicitacion mb-2">Felices fiestas de parte del equipo de GameVault</p>');
+
+  if (!MENOS_MOVIMIENTO) {
+    const copos = [];
+    for (let i = 0; i < 32; i++) {
+      const tam = 3 + Math.random() * 5;
+      copos.push('<span class="copo" style="left:' + (Math.random() * 100).toFixed(1) + '%;' +
+        'width:' + tam.toFixed(1) + 'px;height:' + tam.toFixed(1) + 'px;' +
+        'animation-duration:' + (9 + Math.random() * 9).toFixed(1) + 's,' + (3 + Math.random() * 3).toFixed(1) + 's;' +
+        'animation-delay:-' + (Math.random() * 15).toFixed(1) + 's,-' + (Math.random() * 4).toFixed(1) + 's;' +
+        'opacity:' + (0.5 + Math.random() * 0.5).toFixed(2) + '"></span>');
+    }
+    $("body").append('<div id="nieve" aria-hidden="true">' + copos.join("") + '</div>');
+  }
+}
+
+function quitarAdornosNavidad() {
+  $("body").removeClass("navidad");
+  $(".luces, .gorro, .franja-navidad, .felicitacion, #nieve").remove();
+}
+
+function botonNavidad() {
+  const $b = $("#btn-navidad");
+  if (!esTemporadaNavidena() && !$("body").hasClass("navidad")) return;
+  $b.removeClass("d-none").text($("body").hasClass("navidad") ? "Quitar adornos navideños" : "Poner adornos navideños");
+}
+
+$(document).on("click", "#btn-navidad", function () {
+  const activar = !$("body").hasClass("navidad");
+  try { localStorage.setItem("gv-navidad", activar ? "1" : "0"); } catch (e) {}
+  if (activar) adornosNavidad(); else quitarAdornosNavidad();
+  botonNavidad();
+});
+
+function aplicarTema(tema) {
+  document.documentElement.setAttribute("data-bs-theme", tema);
+  $("#tema").text(tema === "dark" ? "Modo claro" : "Modo oscuro");
+}
+
 $(function () {
-  let tema = "dark";
-  try { tema = localStorage.getItem("gv-tema") || "dark"; } catch (e) {}
+  let tema = document.documentElement.getAttribute("data-bs-theme") || "dark";
   aplicarTema(tema);
   $("#tema").on("click", function () {
     tema = tema === "dark" ? "light" : "dark";
     aplicarTema(tema);
     try { localStorage.setItem("gv-tema", tema); } catch (e) {}
   });
-  const pag = location.pathname.split("/").pop() || "index.html";
-  $(".navbar .nav-link").each(function () { if ($(this).attr("href") === pag) $(this).addClass("active"); });
-  if ($("#banner").length) cargarJuegos(inicio);
+
+  actualizarContadorFavs();
+  actualizarContadorCarro();
+  if (navidadActiva()) adornosNavidad();
+  botonNavidad();
+
+  $("body").append('<button id="arriba" type="button" aria-label="Volver arriba">&#8593;</button>');
+  $(window).on("scroll", function () { $("#arriba").toggleClass("visible", $(window).scrollTop() > 400); });
+  $("#arriba").on("click", function () {
+    $("html, body").animate({ scrollTop: 0 }, MENOS_MOVIMIENTO ? 0 : 400);
+  });
+
+  if ($("#hero").length)         cargarJuegos(inicio);
   if ($("#lista-generos").length) cargarJuegos(paginaGeneros);
+});
+
+window.addEventListener("error", function () {
+  const $d = $("#detalle");
+  if ($d.length && !$d.children().length) {
+    $d.html('<div class="alert alert-danger">No se ha podido mostrar esta ficha. <a href="catalogo.html">Volver al catálogo</a></div>');
+  }
 });
