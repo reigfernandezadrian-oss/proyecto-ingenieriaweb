@@ -33,3 +33,4 @@ vendor/   Bootstrap y jQuery (copias locales)
 3. El respaldo `data/videojuegos-respaldo.js` (para abrir la web con doble clic) se regenera con el script de construcción; si no lo usas, copia el JSON dentro con el formato `window.JUEGOS_RESPALDO = [ ... ];`.
 
 ### URL
+- https://reigfernandezadrian-oss.github.io/proyecto-ingenieriaweb/
