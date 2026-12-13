@@ -65,7 +65,8 @@ footer { border-color: var(--borde) !important; }
 .navbar-toggler { border-color: var(--borde); }
 .navbar .nav-link, #tema { white-space: nowrap; }
 .navbar form .form-control { min-width: 0; }
-#num-favs { background: var(--mor); color: #fff; }
+#num-favs, #num-carro { background: var(--mor); color: #fff; }
+.navbar .buscador { max-width: 190px; }
 
 .btn-gv {
   background: linear-gradient(90deg, var(--azul-fuerte), var(--mor));
@@ -114,7 +115,8 @@ footer { border-color: var(--borde) !important; }
 }
 .juego:hover { transform: translateY(-6px); border-color: var(--azul-fuerte); box-shadow: 0 10px 28px rgba(47,107,255,.3); }
 .juego img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: var(--borde); }
-.juego .info { padding: 10px 12px 12px; }
+.juego { display: flex; flex-direction: column; }
+.juego .info { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; }
 .juego .titulo { color: var(--txt); font-weight: 700; text-decoration: none; line-height: 1.25; }
 .juego .titulo:hover { color: var(--azul); }
 
@@ -129,6 +131,11 @@ footer { border-color: var(--borde) !important; }
 .precio.gratis { color: #2bb673; }
 .precio-grande { margin: 0; font-size: 1.15rem; background: rgba(0,0,0,.45); color: #fff; padding: 6px 14px; border-radius: 10px; }
 .precio-grande.gratis { color: #5be3a0; }
+
+/* Pie de la tarjeta: precio y botón de carrito (el botón va por encima del enlace de la tarjeta) */
+.pie-tarjeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+.pie-tarjeta .precio { margin: 0; }
+.add-carro { position: relative; z-index: 3; padding: 2px 12px; font-size: .8rem; }
 
 /* Corazón de favoritos: va por encima del enlace de la tarjeta (z-index) */
 .fav {
@@ -208,4 +215,72 @@ footer { border-color: var(--borde) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Galería, visor y tráiler (ficha) ---------- */
+.miniatura { display: block; width: 100%; padding: 0; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; background: var(--card); cursor: zoom-in; transition: transform .2s, border-color .2s; }
+.miniatura:hover { transform: translateY(-3px); border-color: var(--azul-fuerte); }
+.miniatura img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.visor-img { max-height: 75vh; object-fit: contain; background: #000; }
+.trailer { border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); background: #000; }
+.sin-trailer { background: var(--card); border: 1px dashed var(--borde); border-radius: 14px; padding: 24px; text-align: center; color: var(--mut); }
+
+/* ---------- Carrito ---------- */
+.lista-carro { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
+.linea { display: grid; grid-template-columns: 60px 1fr auto 6.5rem auto; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
+.linea:last-child { border-bottom: 0; }
+.linea img { width: 60px; height: 90px; object-fit: cover; border-radius: 8px; background: var(--borde); }
+.linea-info a { color: var(--txt); text-decoration: none; }
+.linea-info a:hover { color: var(--azul); }
+.cantidad { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+.cantidad button { width: 34px; height: 34px; border: 0; background: transparent; color: var(--txt); font-size: 1.1rem; }
+.cantidad button:hover:not(:disabled) { background: var(--borde); }
+.cantidad button:disabled { opacity: .35; }
+.cantidad output { min-width: 28px; text-align: center; font-weight: 700; }
+.subtotal { text-align: right; }
+.resumen { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; position: sticky; top: 84px; }
+.resumen-datos { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin-bottom: 1rem; }
+.resumen-datos dt, .resumen-datos dd { margin: 0; }
+.resumen-datos dd { text-align: right; }
+.resumen-datos .total { font-size: 1.25rem; font-weight: 800; border-top: 1px solid var(--borde); padding-top: 8px; margin-top: 4px; }
+
+/* ---------- Ambiente navideño (se activa con la clase "navidad" en el body) ---------- */
+.brand { position: relative; }
+.gorro { position: absolute; left: -9px; top: -10px; transform: rotate(-18deg); pointer-events: none; }
+
+.luces {
+  position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(circle at 8px 8px, #ff4d6d 0 4px, transparent 5px) 0 0 / 80px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #ffd166 0 4px, transparent 5px) 20px 0 / 80px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #4cd964 0 4px, transparent 5px) 40px 0 / 80px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #5b8cff 0 4px, transparent 5px) 60px 0 / 80px 16px repeat-x;
+  animation: parpadeo 1.6s ease-in-out infinite alternate;
+}
+@keyframes parpadeo { from { opacity: .45; } to { opacity: 1; } }
+
+.franja-navidad {
+  position: relative; text-align: center; color: #fff; font-size: .9rem; padding: 8px 44px 8px 16px;
+  background: linear-gradient(90deg, #a61e2e, #1b6b45);
+}
+.franja-navidad a { color: #fff; font-weight: 700; text-decoration: underline; }
+.franja-navidad .btn-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: .7rem; }
+.felicitacion { color: var(--txt); font-weight: 600; }
+
+#nieve { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1010; }
+.copo {
+  position: absolute; top: -12px; border-radius: 50%; background: #fff;
+  animation-name: caer, mecer; animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+}
+[data-bs-theme=light] .copo { background: #9ec3ff; }
+@keyframes caer  { to { translate: 0 108vh; } }
+@keyframes mecer { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+
+/* Claves de ejemplo del pedido */
+.claves li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--borde); }
+.claves code { color: var(--azul); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .luces { animation: none; }
 }

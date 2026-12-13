@@ -15,15 +15,15 @@
 
   <!-- Bootstrap 5 y estilos propios -->
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/style.css?v=1797182294">
+  <link rel="stylesheet" href="css/responsive.css?v=1797182294">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <!-- ============ CABECERA Y MENÚ DE NAVEGACIÓN ============ -->
-  <header>
-    <nav class="navbar navbar-expand-xl sticky-top" aria-label="Menú principal">
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-xl" aria-label="Menú principal">
       <div class="container">
         <a class="navbar-brand brand fw-bold" href="index.html">
           <img src="images/logo.svg" alt="" width="32" height="32">
@@ -43,9 +43,13 @@
               <a class="nav-link" href="catalogo.html?favoritos=1">Favoritos
                 <span id="num-favs" class="badge rounded-pill d-none">0</span></a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="carrito.html">Carrito
+                <span id="num-carro" class="badge rounded-pill d-none">0</span></a>
+            </li>
           </ul>
           <form class="d-flex gap-2" action="catalogo.html" method="get" role="search">
-            <input class="form-control" type="search" name="q" placeholder="Buscar juego" aria-label="Buscar juego">
+            <input class="form-control buscador" type="search" name="q" placeholder="Buscar juego" aria-label="Buscar juego">
             <button class="btn btn-gv" type="submit">Buscar</button>
           </form>
           <button id="tema" class="btn btn-outline-secondary ms-lg-2 mt-2 mt-lg-0" type="button">Modo claro</button>
@@ -67,7 +71,8 @@
   <footer class="py-4 mt-5 text-center text-secondary border-top">
     <div class="container">
       <p class="mb-1">GameVault · Proyecto de Ingeniería Web I · Universidad Alfonso X el Sabio</p>
-      <p class="small mb-0">Las portadas pertenecen a sus respectivos titulares y se usan con fines exclusivamente académicos.</p>
+      <p class="small mb-1">Las portadas pertenecen a sus respectivos titulares y se usan con fines exclusivamente académicos.</p>
+      <p class="small mb-0"><button id="btn-navidad" class="btn btn-link btn-sm p-0 d-none" type="button"></button></p>
     </div>
   </footer>
 
@@ -75,7 +80,7 @@
   <script src="vendor/jquery.min.js"></script>
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <!-- Respaldo de datos: solo se usa si el navegador bloquea el JSON al abrir la web con doble clic (file://) -->
-  <script src="data/videojuegos-respaldo.js"></script>
-  <script src="js/main.js"></script>
+  <script src="data/videojuegos-respaldo.js?v=1797182294"></script>
+  <script src="js/main.js?v=1797182294"></script>
 </body>
 </html>

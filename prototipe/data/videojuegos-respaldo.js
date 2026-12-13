@@ -616,5 +616,274 @@ window.JUEGOS_RESPALDO = [
   "imagen": "images/juegos/horizon-zero-dawn.jpg",
   "galeria": [],
   "destacado": false
+ },
+ {
+  "id": 26,
+  "nombre": "GTA VI",
+  "desarrolladora": "Rockstar Games",
+  "generos": [
+   "Acción",
+   "Mundo abierto"
+  ],
+  "plataformas": [
+   "PS5",
+   "Xbox Series X/S",
+   "PC"
+  ],
+  "fechaLanzamiento": "2026-05-26",
+  "puntuacion": 9.9,
+  "precio": 79.99,
+  "descripcion": "La nueva entrega de la saga Grand Theft Auto ambientada en Vice City.",
+  "modo": "Un jugador / Multijugador",
+  "imagen": "images/juegos/gta-vi-official-box-art-placeholder.jpg",
+  "galeria": [
+   "images/juegos/gta-vi-official-box-art-placeholder.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 27,
+  "nombre": "Fortnite",
+  "desarrolladora": "Epic Games",
+  "generos": [
+   "Battle Royale",
+   "Acción"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox",
+   "Switch",
+   "Android"
+  ],
+  "fechaLanzamiento": "2017-07-25",
+  "puntuacion": 9.0,
+  "precio": 0,
+  "descripcion": "Battle Royale y experiencias creadas por la comunidad.",
+  "modo": "Multijugador",
+  "imagen": "images/juegos/e6e6abc5799bc473d8651fab80aa12a3.jpg",
+  "galeria": [
+   "images/juegos/fortnite.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 28,
+  "nombre": "Roblox",
+  "desarrolladora": "Roblox Corporation",
+  "generos": [
+   "Sandbox",
+   "Online"
+  ],
+  "plataformas": [
+   "PC",
+   "Móvil",
+   "Xbox"
+  ],
+  "fechaLanzamiento": "2006-09-01",
+  "puntuacion": 8.5,
+  "precio": 0,
+  "descripcion": "Plataforma con millones de experiencias creadas por usuarios.",
+  "modo": "Multijugador",
+  "imagen": "images/juegos/Roblox_Logo_2022.jpg",
+  "galeria": [
+   "images/juegos/roblox.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 29,
+  "nombre": "Fall Guys",
+  "desarrolladora": "Mediatonic",
+  "generos": [
+   "Fiesta",
+   "Plataformas"
+  ],
+  "plataformas": [
+   "PC",
+   "PS",
+   "Xbox",
+   "Switch"
+  ],
+  "fechaLanzamiento": "2020-08-04",
+  "puntuacion": 8.4,
+  "precio": 0,
+  "descripcion": "Compite en pruebas caóticas hasta conseguir la corona.",
+  "modo": "Multijugador",
+  "imagen": "images/juegos/MV5BZGIxNmMwZTQtNDUyNy00YTk0LThjY2QtZDA3N2E5Y2U4ODVkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+  "galeria": [
+   "images/juegos/fall-guys.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 30,
+  "nombre": "Euro Truck Simulator 2",
+  "desarrolladora": "SCS Software",
+  "generos": [
+   "Simulación"
+  ],
+  "plataformas": [
+   "PC"
+  ],
+  "fechaLanzamiento": "2012-10-19",
+  "puntuacion": 9.2,
+  "precio": 19.99,
+  "descripcion": "Conduce camiones por Europa.",
+  "modo": "Un jugador",
+  "imagen": "images/juegos/euro-truck-simulator-2-1.jpg",
+  "galeria": [
+   "images/juegos/euro-truck-simulator-2-1.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 31,
+  "nombre": "Train Sim World 7",
+  "desarrolladora": "Dovetail Games",
+  "generos": [
+   "Simulación"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox"
+  ],
+  "fechaLanzamiento": "2026-09-16",
+  "puntuacion": 8.8,
+  "precio": 49.99,
+  "descripcion": "Simulador ferroviario con rutas detalladas.",
+  "modo": "Un jugador",
+  "imagen": "images/juegos/Train_Sim_World_7_cover.jpg",
+  "galeria": [
+   "images/juegos/tsw7.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 32,
+  "nombre": "Tomb Raider: Legacy of Atlantis",
+  "desarrolladora": "Crystal Dynamics",
+  "generos": [
+   "Acción",
+   "Aventura"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox"
+  ],
+  "fechaLanzamiento": "2026-11-14",
+  "puntuacion": 8.9,
+  "precio": 69.99,
+  "descripcion": "Lara Croft explora los secretos de la Atlántida.",
+  "modo": "Un jugador",
+  "imagen": "images/juegos/tomb-raider-legacy-of-atlantis-official-cover-768x1152.jpg",
+  "galeria": [
+   "images/juegos/tombraider-la.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 33,
+  "nombre": "Call of Duty: MW4",
+  "desarrolladora": "Infinity Ward",
+  "generos": [
+   "FPS",
+   "Acción"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox"
+  ],
+  "fechaLanzamiento": "2026-10-30",
+  "puntuacion": 8.7,
+  "precio": 79.99,
+  "descripcion": "Shooter militar con campaña y multijugador.",
+  "modo": "Un jugador / Multijugador",
+  "imagen": "images/juegos/337126.jpg",
+  "galeria": [
+   "images/juegos/mw4.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 34,
+  "nombre": "FIFA 27",
+  "desarrolladora": "EA Sports",
+  "generos": [
+   "Deportes"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox",
+   "Switch"
+  ],
+  "fechaLanzamiento": "2026-09-25",
+  "puntuacion": 8.6,
+  "precio": 69.99,
+  "descripcion": "Simulador de fútbol de la temporada 2026/27.",
+  "modo": "Un jugador / Multijugador",
+  "imagen": "images/juegos/portada-ea-fc-27-405x500.jpg",
+  "galeria": [
+   "images/juegos/fifa27.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 35,
+  "nombre": "Poppy Playtime",
+  "desarrolladora": "Mob Entertainment",
+  "generos": [
+   "Terror",
+   "Puzles"
+  ],
+  "plataformas": [
+   "PC",
+   "PS5",
+   "Xbox",
+   "Switch"
+  ],
+  "fechaLanzamiento": "2021-10-12",
+  "puntuacion": 8.3,
+  "precio": 19.99,
+  "descripcion": "Aventura de terror en una fábrica abandonada.",
+  "modo": "Un jugador",
+  "imagen": "images/juegos/images.jpg",
+  "galeria": [
+   "images/juegos/poppy.jpg"
+  ],
+  "destacado": false
+ },
+ {
+  "id": 36,
+  "nombre": "Transport Fever 3",
+  "desarrolladora": "Urban Games",
+  "editora": "Good Shepherd Entertainment",
+  "generos": [
+   "Simulación",
+   "Estrategia",
+   "Gestión",
+   "Transporte"
+  ],
+  "plataformas": [
+   "PC",
+   "PlayStation 5",
+   "Xbox Series X|S"
+  ],
+  "fecha_lanzamiento": "2026-09-29",
+  "puntuacion": 9.1,
+  "precio": 49.99,
+  "descripcion": "Transport Fever 3 es un simulador de gestión de transportes en el que el jugador desarrolla una red logística utilizando trenes, camiones, autobuses, barcos y aviones para conectar ciudades e industrias, optimizando rutas y haciendo crecer la economía.",
+  "modo": "Un jugador",
+  "imagen": "images/juegos/TF3_cover.jpg",
+  "galeria": [
+   "images/juegos/transport-fever-3-1.jpg",
+   "images/juegos/transport-fever-3-2.jpg",
+   "images/juegos/transport-fever-3-3.jpg"
+  ],
+  "destacado": false
  }
 ];

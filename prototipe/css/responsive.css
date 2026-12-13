@@ -14,6 +14,7 @@
 }
 
 @media (max-width: 991.98px) {
+  .resumen { position: static; }
   .cabecera-cont { padding: 22px; }
   .panel-filtros { padding: 14px; }
 }
@@ -25,6 +26,13 @@
 }
 
 @media (max-width: 575.98px) {
+  .linea { grid-template-columns: 60px 1fr; grid-template-areas: "foto info" "cant sub" "quitar quitar"; row-gap: 10px; }
+  .linea img { grid-area: foto; }
+  .linea-info { grid-area: info; }
+  .linea .cantidad { grid-area: cant; justify-self: start; }
+  .linea .subtotal { grid-area: sub; }
+  .linea .quitar { grid-area: quitar; }
+  .pie-tarjeta .add-carro { padding: 2px 8px; }
   .hero { border-radius: 12px; }
   .hero-img { height: 320px; }
   .hero-cont { padding: 24px 16px 40px; }
@@ -38,4 +46,8 @@
   .cabecera-cont { padding: 16px; }
   .genero { min-height: 160px; }
   #arriba { width: 40px; height: 40px; }
+}
+
+@media (max-width: 575.98px) {
+  .franja-navidad { font-size: .8rem; padding: 8px 38px 8px 10px; }
 }
