@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameVault | Catálogo de videojuegos</title>
+  <meta name="description" content="GameVault reúne los videojuegos más importantes de PC, PlayStation, Xbox y Nintendo con fichas, filtros y favoritos.">
+  <meta name="theme-color" content="#0b0d17">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Se aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
+  <script>
+    try { var t = localStorage.getItem("gv-tema"); if (t) document.documentElement.setAttribute("data-bs-theme", t); } catch (e) {}
+  </script>
+
+  <!-- Bootstrap 5 y estilos propios -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ CABECERA Y MENÚ DE NAVEGACIÓN ============ -->
+  <header>
+    <nav class="navbar navbar-expand-xl sticky-top" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand brand fw-bold" href="index.html">
+          <img src="images/logo.svg" alt="" width="32" height="32">
+          <span>GameVault</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="generos.html">Géneros</a></li>
+            <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalogo.html?favoritos=1">Favoritos
+                <span id="num-favs" class="badge rounded-pill d-none">0</span></a>
+            </li>
+          </ul>
+          <form class="d-flex gap-2" action="catalogo.html" method="get" role="search">
+            <input class="form-control" type="search" name="q" placeholder="Buscar juego" aria-label="Buscar juego">
+            <button class="btn btn-gv" type="submit">Buscar</button>
+          </form>
+          <button id="tema" class="btn btn-outline-secondary ms-lg-2 mt-2 mt-lg-0" type="button">Modo claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <main id="contenido" class="container py-4">
+    <noscript><div class="alert alert-warning">Esta web necesita JavaScript para cargar el catálogo de juegos.</div></noscript>
+
+    <h1 class="visually-hidden">GameVault, catálogo de videojuegos</h1>
+
+    <!-- Carrusel de juegos destacados (se rellena desde el JSON) -->
+    <section id="hero" aria-label="Juegos destacados"></section>
+
+    <!-- Cifras del catálogo (se calculan desde el JSON) -->
+    <section id="cifras" class="cifras" aria-label="Cifras del catálogo"></section>
+
+    <section class="seccion" aria-labelledby="t-populares">
+      <div class="cab-seccion">
+        <h2 id="t-populares" class="h4">Los mejor valorados</h2>
+        <a href="catalogo.html?orden=puntuacion">Ver el catálogo completo</a>
+      </div>
+      <div id="populares" class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="t-ultimos">
+      <div class="cab-seccion">
+        <h2 id="t-ultimos" class="h4">Últimos lanzamientos</h2>
+        <a href="catalogo.html?orden=fecha">Ordenar por fecha</a>
+      </div>
+      <div id="ultimos" class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="t-clasicos">
+      <div class="cab-seccion">
+        <h2 id="t-clasicos" class="h4">Clásicos imprescindibles</h2>
+        <span class="text-secondary small">Lanzados antes de 2017</span>
+      </div>
+      <div id="clasicos" class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="t-generos">
+      <div class="cab-seccion">
+        <h2 id="t-generos" class="h4">Explora por género</h2>
+        <a href="generos.html">Todos los géneros</a>
+      </div>
+      <div id="chips-generos" class="d-flex flex-wrap gap-2"></div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="py-4 mt-5 text-center text-secondary border-top">
+    <div class="container">
+      <p class="mb-1">GameVault · Proyecto de Ingeniería Web I · Universidad Alfonso X el Sabio</p>
+      <p class="small mb-0">Las portadas pertenecen a sus respectivos titulares y se usan con fines exclusivamente académicos.</p>
+    </div>
+  </footer>
+
+  <!-- jQuery y Bootstrap (copias locales en /vendor) y scripts propios -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <!-- Respaldo de datos: solo se usa si el navegador bloquea el JSON al abrir la web con doble clic (file://) -->
+  <script src="data/videojuegos-respaldo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* =====================================================================
+   GameVault · responsive.css
+   Diseño adaptable con enfoque "de escritorio hacia móvil".
+   Puntos de corte (los mismos que usa Bootstrap):
+     < 1200px  ordenador pequeño
+     <  992px  tablet horizontal
+     <  768px  tablet vertical
+     <  576px  móvil
+   ===================================================================== */
+
+@media (max-width: 1199.98px) {
+  .navbar form { margin-top: .5rem; }
+  .hero-cont { padding: 40px 40px 36px; }
+}
+
+@media (max-width: 991.98px) {
+  .cabecera-cont { padding: 22px; }
+  .panel-filtros { padding: 14px; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-cont { padding: 32px 24px 38px; }
+  .cifras { grid-template-columns: repeat(2, 1fr); }
+  .ficha { grid-template-columns: 8rem 1fr; }
+}
+
+@media (max-width: 575.98px) {
+  .hero { border-radius: 12px; }
+  .hero-img { height: 320px; }
+  .hero-cont { padding: 24px 16px 40px; }
+  .cab-seccion { flex-direction: column; gap: 2px; }
+  .juego .info { padding: 8px 10px 10px; }
+  .juego .titulo { font-size: .9rem; }
+  .cifra .num { font-size: 1.6rem; }
+  .ficha { grid-template-columns: 1fr; gap: 2px; }
+  .ficha dd { margin-bottom: 10px; }
+  .portada-det { max-width: 220px; }
+  .cabecera-cont { padding: 16px; }
+  .genero { min-height: 160px; }
+  #arriba { width: 40px; height: 40px; }
+}

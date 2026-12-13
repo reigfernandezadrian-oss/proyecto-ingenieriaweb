@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | GameVault</title>
+  <meta name="description" content="Busca y filtra el catálogo de GameVault por nombre, género, plataforma y puntuación.">
+  <meta name="theme-color" content="#0b0d17">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Se aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
+  <script>
+    try { var t = localStorage.getItem("gv-tema"); if (t) document.documentElement.setAttribute("data-bs-theme", t); } catch (e) {}
+  </script>
+
+  <!-- Bootstrap 5 y estilos propios -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ CABECERA Y MENÚ DE NAVEGACIÓN ============ -->
+  <header>
+    <nav class="navbar navbar-expand-xl sticky-top" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand brand fw-bold" href="index.html">
+          <img src="images/logo.svg" alt="" width="32" height="32">
+          <span>GameVault</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" href="catalogo.html" aria-current="page">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="generos.html">Géneros</a></li>
+            <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalogo.html?favoritos=1">Favoritos
+                <span id="num-favs" class="badge rounded-pill d-none">0</span></a>
+            </li>
+          </ul>
+          <form class="d-flex gap-2" action="catalogo.html" method="get" role="search">
+            <input class="form-control" type="search" name="q" placeholder="Buscar juego" aria-label="Buscar juego">
+            <button class="btn btn-gv" type="submit">Buscar</button>
+          </form>
+          <button id="tema" class="btn btn-outline-secondary ms-lg-2 mt-2 mt-lg-0" type="button">Modo claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <main id="contenido" class="container py-4">
+    <noscript><div class="alert alert-warning">Esta web necesita JavaScript para cargar el catálogo de juegos.</div></noscript>
+
+    <h1 class="h2 mb-3">Catálogo</h1>
+
+    <!-- Panel de filtros: cada cambio vuelve a pintar los resultados con jQuery -->
+    <section class="panel-filtros" aria-label="Filtros del catálogo">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="q">Buscar</label>
+          <input id="q" class="form-control" type="search" placeholder="Nombre o desarrolladora">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="fg">Género</label>
+          <select id="fg" class="form-select"><option value="">Todos</option></select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="fp">Plataforma</label>
+          <select id="fp" class="form-select"><option value="">Todas</option></select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="orden">Ordenar por</label>
+          <select id="orden" class="form-select">
+            <option value="puntuacion">Puntuación</option>
+            <option value="nombre">Nombre</option>
+            <option value="fecha">Fecha de lanzamiento</option>
+            <option value="precio">Precio (de menor a mayor)</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <button id="limpiar" class="btn btn-outline-secondary w-100" type="button">Limpiar filtros</button>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="nota-min">Nota mínima: <strong id="nota-min-valor">0,0</strong></label>
+          <input id="nota-min" class="form-range" type="range" min="0" max="9.5" step="0.5" value="0">
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="precio-max">Precio máximo: <strong id="precio-max-valor">sin límite</strong></label>
+          <input id="precio-max" class="form-range" type="range" min="0" max="70" step="5" value="70">
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="form-check">
+            <input id="solofav" class="form-check-input" type="checkbox">
+            <label class="form-check-label" for="solofav">Mostrar solo mis favoritos</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="contador" class="text-secondary my-3" aria-live="polite"></p>
+    <div id="resultados" class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3"></div>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="py-4 mt-5 text-center text-secondary border-top">
+    <div class="container">
+      <p class="mb-1">GameVault · Proyecto de Ingeniería Web I · Universidad Alfonso X el Sabio</p>
+      <p class="small mb-0">Las portadas pertenecen a sus respectivos titulares y se usan con fines exclusivamente académicos.</p>
+    </div>
+  </footer>
+
+  <!-- jQuery y Bootstrap (copias locales en /vendor) y scripts propios -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <!-- Respaldo de datos: solo se usa si el navegador bloquea el JSON al abrir la web con doble clic (file://) -->
+  <script src="data/videojuegos-respaldo.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
