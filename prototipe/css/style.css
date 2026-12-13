@@ -284,3 +284,26 @@ footer { border-color: var(--borde) !important; }
 @media (prefers-reduced-motion: reduce) {
   .luces { animation: none; }
 }
+/* ---------- Controles del carrusel más estrechos ---------- */
+/* Por defecto ocupan el 15 % del ancho y tapan el botón "Ver ficha" */
+.hero .carousel-control-prev,
+.hero .carousel-control-next {
+  width: 56px;              /* solo lo justo para la flecha */
+  z-index: 2;
+}
+
+/* Hacemos que el área clicable sea solo la flecha, no toda la altura */
+.hero .carousel-control-prev,
+.hero .carousel-control-next {
+  top: 50%;
+  bottom: auto;
+  height: 56px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  opacity: .85;
+}
+.hero .carousel-control-prev { left: 12px; }
+.hero .carousel-control-next { right: 12px; }
+.hero .carousel-control-prev:hover,
+.hero .carousel-control-next:hover { opacity: 1; background: rgba(0, 0, 0, .7); }

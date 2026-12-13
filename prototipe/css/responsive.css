@@ -46,6 +46,10 @@
   .cabecera-cont { padding: 16px; }
   .genero { min-height: 160px; }
   #arriba { width: 40px; height: 40px; }
+  .hero .carousel-control-prev,
+  .hero .carousel-control-next { width: 40px; height: 40px; }
+  .hero .carousel-control-prev { left: 6px; }
+  .hero .carousel-control-next { right: 6px; }
 }
 
 @media (max-width: 575.98px) {

@@ -31,3 +31,5 @@ vendor/   Bootstrap y jQuery (copias locales)
 1. Editar `data/videojuegos.json` y poner la portada en `images/juegos/`. Los géneros, las plataformas (PS5, Switch, Android... se agrupan solas), el modo de juego y las fechas se normalizan al cargar.
 2. Opcional: `"galeria": ["images/juegos/x1.jpg", ...]` (solo se muestran las imágenes que existan) y `"trailer": "https://www.youtube.com/watch?v=..."`.
 3. El respaldo `data/videojuegos-respaldo.js` (para abrir la web con doble clic) se regenera con el script de construcción; si no lo usas, copia el JSON dentro con el formato `window.JUEGOS_RESPALDO = [ ... ];`.
+
+### URL
